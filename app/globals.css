@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Gopher Font */
+@import url('/fonts/gopher/stylesheet.css');
+
+:root {
+  --font-heading: 'Gopher', sans-serif;
+  --font-body: 'Gopher', sans-serif;
+  --color-dark-green: #2d3319;
+  --color-cream: #f0ebe2;
+  --color-cream-light: #f5f2eb;
+  --color-sage: #8b8c5c;
+  --color-lilac-bg: #c8bfd4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white;
+  color: var(--color-dark-green);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-dark-green);
+}
+
+p, span, a, button, li {
+  font-family: var(--font-body);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 4px;
+}
+
+/* Placeholder images using gradient backgrounds */
+.placeholder-hero {
+  background: linear-gradient(135deg, #d4c5e0 0%, #e8ddf0 30%, #c8b8d4 50%, #b49ec7 70%, #a88dbf 100%);
+}
+
+.placeholder-fulfilling {
+  background: linear-gradient(135deg, #8b9968 0%, #c8bfd4 30%, #e8ddf0 50%, #d4c5a0 70%, #b8a88e 100%);
+}
+
+.placeholder-specialty-1 {
+  background: linear-gradient(135deg, #8b9968 0%, #a5b07e 50%, #c8c3a0 100%);
+}
+
+.placeholder-specialty-2 {
+  background: linear-gradient(135deg, #9b8bb0 0%, #b49ec7 50%, #d4c5e0 100%);
+}
+
+.placeholder-specialty-3 {
+  background: linear-gradient(135deg, #d4c5a0 0%, #c8c3a0 50%, #b8a88e 100%);
+}
+
+.placeholder-hope {
+  background: linear-gradient(135deg, #d4c5a0 0%, #e8ddf0 30%, #c8bfd4 60%, #b49ec7 100%);
+}
+
+.placeholder-about {
+  background: linear-gradient(135deg, #c8bfd4 0%, #d4c5e0 30%, #e8ddf0 60%, #f0eef3 100%);
+}
+
+.placeholder-faq {
+  background: linear-gradient(135deg, #d4c5e0 0%, #c8b8d4 30%, #e8ddf0 50%, #d9cca0 70%, #c8bfa0 100%);
+}
