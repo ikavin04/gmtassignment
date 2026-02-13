@@ -7,81 +7,46 @@ export default function FulfillingLifeSection() {
         {/* Image block - appears first on mobile (top), right side on desktop */}
         <div className="fulfilling-image-block">
           <img
-            src="https://images.unsplash.com/photo-1599751449128-eb7249c3d6b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-            alt="Coffee cup, journal, lilac flowers on green fabric with hat"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/87fa2310-36df-4a24-a9e9-1b74df73f150/tanya-trukyr-ornZV1YJNNo-unsplash.jpg"
+            alt="Lilac flowers close up"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: '50% 50%',
+              display: 'block',
+            }}
+            loading="lazy"
           />
         </div>
 
         {/* Text content block - below image on mobile, left side on desktop */}
         <div className="fulfilling-text-block">
-          <h2
-            style={{
-              fontFamily: 'Gopher, sans-serif',
-              fontSize: 'clamp(32px, 4vw, 48px)',
-              fontWeight: 500,
-              lineHeight: 1.15,
-              color: 'rgb(34, 54, 20)',
-              marginBottom: '40px',
-            }}
-          >
-            Live a fulfilling life.
-          </h2>
+          <h2 className="fulfilling-heading">Live a fulfilling life.</h2>
 
-          <p
-            style={{
-              fontFamily: 'Gopher, sans-serif',
-              fontSize: '18.231px',
-              fontWeight: 400,
-              lineHeight: '29.17px',
-              color: 'rgb(34, 54, 20)',
-              marginBottom: '24px',
-            }}
-          >
-            Life can be challenging—especially when you&apos;re trying to balance your personal and professional life.
+          <p className="fulfilling-body">
+            Life can be challenging{'\u2014'}especially when you{'\u2019'}re
+            trying to balance your personal and professional life.
           </p>
 
-          <p
-            style={{
-              fontFamily: 'Gopher, sans-serif',
-              fontSize: '18.231px',
-              fontWeight: 400,
-              lineHeight: '29.17px',
-              color: 'rgb(34, 54, 20)',
-            }}
-          >
-            It&apos;s easy to feel like you&apos;re alone in facing these challenges, but I want you to know that I&apos;m here to help.
+          <p className="fulfilling-body">
+            It{'\u2019'}s easy to feel like you{'\u2019'}re alone in facing
+            these challenges, but I want you to know that I{'\u2019'}m here to
+            help.
           </p>
         </div>
 
-        {/* GET IN TOUCH button bar */}
+        {/* GET IN TOUCH button bar - secondary stretched */}
         <div className="fulfilling-cta-block">
-          <a
-            href="/contact"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontFamily: 'Gopher, sans-serif',
-              fontSize: '12px',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              color: '#2d3319',
-              textDecoration: 'none',
-              transition: 'opacity 0.3s ease',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.6')}
-            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
-          >
-            GET IN TOUCH
-            <span style={{ fontSize: '14px' }}>→</span>
+          <a href="/contact" className="fulfilling-cta-button">
+            Get in touch
           </a>
         </div>
       </div>
 
       <style jsx>{`
         .fulfilling-section {
-          background-color: hsla(30, 55.56%, 96.47%, 1);
+          background-color: hsla(var(--white-hsl), 1);
         }
 
         .fulfilling-grid {
@@ -111,11 +76,6 @@ export default function FulfillingLifeSection() {
 
           .fulfilling-cta-block {
             grid-area: 3 / 1 / 4 / 2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 28px 6vw;
-            border-top: 1px solid #c8c3b8;
           }
         }
 
@@ -123,11 +83,21 @@ export default function FulfillingLifeSection() {
         @media (min-width: 768px) {
           .fulfilling-grid {
             --grid-gutter: calc(4vw - 0px);
-            --cell-max-width: calc((min(1500px, 100vw - 8vw) - (0px * 23)) / 24);
+            --cell-max-width: calc(
+              (min(1500px, 100vw - 8vw) - (0px * 23)) / 24
+            );
             --row-height-scaling-factor: 0.0215;
             --container-width: min(1500px, calc(100vw - 8vw));
 
-            grid-template-rows: repeat(17, minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto));
+            grid-template-rows: repeat(
+              17,
+              minmax(
+                calc(
+                  var(--container-width) * var(--row-height-scaling-factor)
+                ),
+                auto
+              )
+            );
             grid-template-columns:
               minmax(var(--grid-gutter), 1fr)
               repeat(24, minmax(0, var(--cell-max-width)))
@@ -151,11 +121,61 @@ export default function FulfillingLifeSection() {
           .fulfilling-cta-block {
             grid-area: 16 / 1 / 18 / 14;
             z-index: 3;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-top: 1px solid #c8c3b8;
           }
+        }
+
+        .fulfilling-heading {
+          font-family: 'Gopher', sans-serif;
+          font-size: clamp(32px, 4vw, 48px);
+          font-weight: 500;
+          line-height: 1.15;
+          color: hsla(95.29, 45.95%, 14.51%, 1);
+          margin: 0 0 40px 0;
+        }
+
+        .fulfilling-body {
+          font-family: 'Gopher', sans-serif;
+          font-size: clamp(16px, 1.2vw, 18px);
+          font-weight: 400;
+          line-height: 1.6;
+          color: hsla(95.29, 45.95%, 14.51%, 1);
+          margin: 0 0 16px 0;
+        }
+
+        .fulfilling-body:last-child {
+          margin-bottom: 0;
+        }
+
+        .fulfilling-cta-block {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .fulfilling-cta-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          font-family: 'Gopher', sans-serif;
+          font-size: 12px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: hsla(95.29, 45.95%, 14.51%, 1);
+          text-decoration: none;
+          border-top: 1px solid hsla(95.29, 45.95%, 14.51%, 1);
+          padding: 24px 32px;
+          transition: all 1s ease;
+          font-weight: 500;
+        }
+
+        .fulfilling-cta-button::after {
+          content: '→';
+          padding-left: 5px;
+        }
+
+        .fulfilling-cta-button:hover {
+          opacity: 0.5;
         }
       `}</style>
     </section>

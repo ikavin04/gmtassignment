@@ -1,48 +1,156 @@
+'use client'
+
 export default function HeroSection() {
   return (
-    <section className="bg-[#f5f2eb] pt-[72px]">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
-        <div className="flex flex-col lg:flex-row items-stretch min-h-[calc(100vh-72px)]">
-          {/* Left side - Arch Image */}
-          <div className="lg:w-[48%] flex items-end justify-center lg:justify-start pt-8 lg:pt-0 order-2 lg:order-1">
-            <div 
-              className="relative w-full max-w-[520px] lg:max-w-[560px] overflow-hidden"
-              style={{ 
-                borderRadius: '300px 300px 0 0',
-                height: 'calc(100vh - 120px)',
-              }}
-            >
-              <img
-                src="https://images.unsplash.com/photo-1621600411688-4be93cd68504?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                alt="Woman holding bouquet of lilac flowers"
-                className="w-full h-full object-cover"
-              />
-            </div>
+    <section className="hero-section">
+      <div className="hero-grid">
+        {/* Left - Arched Image, flush to left edge */}
+        <div className="hero-image-col">
+          <div className="hero-image-mask">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/08197a74-c045-4a19-a7c9-0f85c1032bc4/daiga-ellaby-M2P08N9zi2k-unsplash.jpg"
+              alt="Lilac flowers in bloom"
+              loading="eager"
+            />
           </div>
+        </div>
 
-          {/* Right side - Content */}
-          <div className="lg:w-[52%] flex flex-col justify-center items-center text-center lg:pl-12 xl:pl-20 order-1 lg:order-2 py-12 lg:py-0">
-            <h1 className="text-[48px] md:text-[64px] lg:text-[80px] xl:text-[88px] font-heading font-medium leading-[1.05] mb-8 text-[#2d3319]">
-              Live your life<br />
-              in full bloom
-            </h1>
-            
-            <p className="text-[17px] md:text-[19px] font-body mb-12 text-[#2d3319]">
-              Therapy for Adults in Minneapolis, MN.
-            </p>
+        {/* Right - Text Content */}
+        <div className="hero-content">
+          <h1 className="hero-heading">
+            Live your life <br />
+            in full bloom
+          </h1>
 
-            <div className="w-full flex justify-center">
-              <a 
-                href="/contact" 
-                className="inline-flex items-center gap-3 px-7 py-4 border border-[#2d3319]/40 text-[#2d3319] font-body text-[12px] tracking-[2px] uppercase transition-all duration-300 hover:bg-[#2d3319] hover:text-white"
-              >
-                CONNECT WITH ME
-                <span className="text-[14px]">→</span>
-              </a>
-            </div>
+          <p className="hero-subtitle">
+            Therapy for Adults in Minneapolis, MN.
+          </p>
+
+          <div className="hero-button-wrap">
+            <a href="/contact" className="hero-button">
+              CONNECT WITH ME&nbsp;&nbsp;{'\u2192'}
+            </a>
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .hero-section {
+          background-color: hsla(var(--white-hsl), 1);
+          padding-top: 70px;
+          min-height: 100vh;
+        }
+
+        .hero-grid {
+          display: flex;
+          flex-direction: column;
+          min-height: calc(100vh - 70px);
+        }
+
+        @media (min-width: 768px) {
+          .hero-grid {
+            flex-direction: row;
+            align-items: stretch;
+          }
+        }
+
+        /* Left column - Image with some left padding */
+        .hero-image-col {
+          position: relative;
+          width: 100%;
+          min-height: 400px;
+          padding: 20px 20px 0 4vw;
+        }
+
+        @media (min-width: 768px) {
+          .hero-image-col {
+            width: 42%;
+            min-height: auto;
+            padding: 20px 0 0 4vw;
+          }
+        }
+
+        .hero-image-mask {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          border-radius: 50% 50% 0 0 / 33% 33% 0 0;
+        }
+
+        .hero-image-mask img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 50%;
+        }
+
+        /* Right column - Content */
+        .hero-content {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          padding: 50px 6vw;
+          flex: 1;
+        }
+
+        @media (min-width: 768px) {
+          .hero-content {
+            width: 58%;
+            padding: 60px 6vw;
+          }
+        }
+
+        .hero-heading {
+          font-family: 'Gopher', sans-serif;
+          font-size: clamp(40px, 5.5vw, 80px);
+          font-weight: 500;
+          font-style: italic;
+          line-height: 1.05;
+          color: hsla(95.29, 45.95%, 14.51%, 1);
+          text-align: center;
+          margin: 0 0 24px 0;
+        }
+
+        .hero-subtitle {
+          font-family: 'Gopher', sans-serif;
+          font-size: clamp(16px, 1.3vw, 19px);
+          font-weight: 400;
+          line-height: 1.6;
+          color: hsla(95.29, 45.95%, 14.51%, 1);
+          text-align: center;
+          margin: 0 0 36px 0;
+        }
+
+        .hero-button-wrap {
+          display: flex;
+          justify-content: center;
+        }
+
+        .hero-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Gopher', sans-serif;
+          font-size: 12px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: hsla(95.29, 45.95%, 14.51%, 1);
+          background: transparent;
+          text-decoration: none;
+          border: 1px solid hsla(95.29, 45.95%, 14.51%, 1);
+          padding: 18px 36px;
+          transition: all 0.3s ease;
+          font-weight: 500;
+        }
+
+        .hero-button:hover {
+          background-color: hsla(95.29, 45.95%, 14.51%, 1);
+          color: hsla(30, 55.56%, 96.47%, 1);
+        }
+      `}</style>
     </section>
   )
 }

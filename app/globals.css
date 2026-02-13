@@ -8,11 +8,15 @@
 :root {
   --font-heading: 'Gopher', sans-serif;
   --font-body: 'Gopher', sans-serif;
-  --color-dark-green: #2d3319;
-  --color-cream: #f0ebe2;
-  --color-cream-light: #f5f2eb;
-  --color-sage: #8b8c5c;
-  --color-lilac-bg: #c8bfd4;
+
+  /* Squarespace HSL Variables */
+  --white-hsl: 30, 55.56%, 96.47%;
+  --black-hsl: 95.29, 45.95%, 14.51%;
+  --safeLightAccent-hsl: 255, 10.34%, 77.25%;
+  --lightAccent-hsl: 32.73, 17.46%, 87.65%;
+  --darkAccent-hsl: 56.79, 28.57%, 38.43%;
+
+  --section-padding-medium: 6.6vmax;
 }
 
 * {
@@ -31,12 +35,21 @@ body {
   font-family: var(--font-body);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   color: var(--color-dark-green);
 }
 
-p, span, a, button, li {
+p,
+span,
+a,
+button,
+li {
   font-family: var(--font-body);
 }
 
