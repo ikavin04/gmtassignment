@@ -29,7 +29,7 @@ export default function SpecialtiesSection() {
   ]
 
   return (
-    <section className="specialties-section">
+    <section className="specialties-section" style={{ backgroundColor: 'hsl(30, 55.56%, 96.47%)' }}>
       {/* Section Title */}
       <div className="specialties-title">
         <p>My Specialties</p>
@@ -72,7 +72,7 @@ export default function SpecialtiesSection() {
           min-height: 100px;
           padding-top: 6.6vmax;
           padding-bottom: 6.6vmax;
-          background-color: hsla(30, 55.56%, 96.47%, 1);
+          background-color: hsl(30, 55.56%, 96.47%) !important;
           color: hsla(95.29, 45.95%, 14.51%, 1);
         }
 

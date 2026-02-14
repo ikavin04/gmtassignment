@@ -1,5 +1,7 @@
 'use client'
 
+import { Parallax } from 'react-scroll-parallax'
+
 export default function HeroSection() {
   return (
     <section className="hero-section">
@@ -7,11 +9,13 @@ export default function HeroSection() {
         {/* Left - Arched Image, flush to left edge */}
         <div className="hero-image-col">
           <div className="hero-image-mask">
-            <img
-              src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/08197a74-c045-4a19-a7c9-0f85c1032bc4/daiga-ellaby-M2P08N9zi2k-unsplash.jpg"
-              alt="Lilac flowers in bloom"
-              loading="eager"
-            />
+            <Parallax speed={-8} className="parallax-container">
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/08197a74-c045-4a19-a7c9-0f85c1032bc4/daiga-ellaby-M2P08N9zi2k-unsplash.jpg"
+                alt="Lilac flowers in bloom"
+                loading="eager"
+              />
+            </Parallax>
           </div>
         </div>
 
@@ -75,6 +79,11 @@ export default function HeroSection() {
           height: 100%;
           overflow: hidden;
           border-radius: 50% 50% 0 0 / 33% 33% 0 0;
+        }
+
+        .hero-image-mask :global(.parallax-container) {
+          width: 100%;
+          height: 100%;
         }
 
         .hero-image-mask img {
@@ -142,13 +151,18 @@ export default function HeroSection() {
           text-decoration: none;
           border: 1px solid hsla(95.29, 45.95%, 14.51%, 1);
           padding: 18px 36px;
-          transition: all 0.3s ease;
+          transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
           font-weight: 500;
         }
 
         .hero-button:hover {
           background-color: hsla(95.29, 45.95%, 14.51%, 1);
           color: hsla(30, 55.56%, 96.47%, 1);
+        }
+
+        .hero-button:active {
+          transform: scale(0.96);
+          transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
       `}</style>
     </section>

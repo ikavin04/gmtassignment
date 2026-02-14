@@ -46,7 +46,7 @@ export default function FulfillingLifeSection() {
 
       <style jsx>{`
         .fulfilling-section {
-          background-color: hsla(var(--white-hsl), 1);
+          background-color: hsl(30, 55.56%, 96.47%);
         }
 
         .fulfilling-grid {
@@ -82,12 +82,12 @@ export default function FulfillingLifeSection() {
         /* ===== Desktop Layout (>= 768px) ===== */
         @media (min-width: 768px) {
           .fulfilling-grid {
-            --grid-gutter: calc(4vw - 0px);
+            --grid-gutter: calc(var(--sqs-site-gutter, 4vw) - 0px);
             --cell-max-width: calc(
-              (min(1500px, 100vw - 8vw) - (0px * 23)) / 24
+              (var(--sqs-site-max-width, 1500px) - (0px * 23)) / 24
             );
             --row-height-scaling-factor: 0.0215;
-            --container-width: min(1500px, calc(100vw - 8vw));
+            --container-width: min(var(--sqs-site-max-width, 1500px), calc(100vw - var(--sqs-site-gutter, 4vw) * 2));
 
             grid-template-rows: repeat(
               17,
@@ -107,6 +107,7 @@ export default function FulfillingLifeSection() {
           .fulfilling-image-block {
             grid-area: 1 / 14 / 18 / 27;
             z-index: 1;
+            max-height: calc(100vh - 70px);
           }
 
           .fulfilling-text-block {

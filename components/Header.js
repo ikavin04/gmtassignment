@@ -1,13 +1,43 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useAdaptiveQuality } from '@/hooks/useAdaptiveQuality'
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
+  const [lastScrollY, setLastScrollY] = useState(0)
+  const isHighQuality = useAdaptiveQuality()
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+
+      // Show header when scrolling up, hide when scrolling down
+      // Always show header when at the top
+      if (currentScrollY < 10) {
+        setIsVisible(true)
+      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down
+        setIsVisible(false)
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling up
+        setIsVisible(true)
+      }
+
+      setLastScrollY(currentScrollY)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [lastScrollY])
 
   return (
-    <header className="header">
+    <header className={`header ${isVisible ? 'header-visible' : 'header-hidden'}`}>
       <div className="header-inner">
         {/* Site Title */}
         <div className="header-title">
@@ -55,8 +85,18 @@ export default function Header() {
           right: 0;
           z-index: 1000;
           background-color: hsla(30, 55.56%, 96.47%, 0.97);
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: ${isHighQuality ? 'blur(10px)' : 'none'};
+          -webkit-backdrop-filter: ${isHighQuality ? 'blur(10px)' : 'none'};
+          transform: translateY(0);
+          transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        .header-hidden {
+          transform: translateY(-100%);
+        }
+
+        .header-visible {
+          transform: translateY(0);
         }
 
         .header-inner {

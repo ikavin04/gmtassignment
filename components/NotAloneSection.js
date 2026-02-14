@@ -1,5 +1,7 @@
 'use client'
 
+import { useAppear } from '@/hooks/useAppear'
+
 export default function NotAloneSection() {
   const challenges = [
     'Persistent feelings of sadness or hopelessness',
@@ -8,6 +10,12 @@ export default function NotAloneSection() {
     'Feeling constantly exhausted or unmotivated',
     'A pervasive sense of being overwhelmed',
   ]
+
+  const { ref: headingRef, isVisible: headingVisible } = useAppear({ delay: 0 })
+  const { ref: subtitleRef, isVisible: subtitleVisible } = useAppear({ delay: 100 })
+  const { ref: listRef, isVisible: listVisible } = useAppear({ delay: 150 })
+  const { ref: closingRef, isVisible: closingVisible } = useAppear({ delay: 400 })
+  const { ref: buttonRef, isVisible: buttonVisible } = useAppear({ delay: 500 })
 
   return (
     <section className="notalone-section">
@@ -25,30 +33,49 @@ export default function NotAloneSection() {
         {/* Right - Content */}
         <div className="notalone-content">
           <div className="notalone-text-area">
-            <h2 className="notalone-heading">
+            <h2 
+              ref={headingRef}
+              className={`notalone-heading ${headingVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               You don{'\u2019'}t have to do this all <em>alone</em>.
             </h2>
 
-            <p className="notalone-subtitle">
+            <p 
+              ref={subtitleRef}
+              className={`notalone-subtitle ${subtitleVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               If you are facing any of these, there{'\u2019'}s hope:
             </p>
 
-            <ul className="notalone-list">
+            <ul 
+              ref={listRef}
+              className="notalone-list"
+            >
               {challenges.map((item, index) => (
-                <li key={index}>
+                <li 
+                  key={index}
+                  className={listVisible ? 'appear-visible' : 'appear-hidden'}
+                  style={{ transitionDelay: `${200 + index * 80}ms` }}
+                >
                   <p>{item}</p>
                 </li>
               ))}
             </ul>
 
-            <p className="notalone-closing">
+            <p 
+              ref={closingRef}
+              className={`notalone-closing ${closingVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               With empathy and guidance, we{'\u2019'}ll work together to
               navigate the challenges life throws your way.
             </p>
           </div>
 
           {/* Button bar at bottom of right column */}
-          <div className="notalone-button-bar">
+          <div 
+            ref={buttonRef}
+            className={`notalone-button-bar ${buttonVisible ? 'appear-visible' : 'appear-hidden'}`}
+          >
             <a href="/contact" className="notalone-button">
               Work with me
             </a>
@@ -57,6 +84,18 @@ export default function NotAloneSection() {
       </div>
 
       <style jsx>{`
+        .appear-hidden {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        .appear-visible {
+          opacity: 1;
+          transform: translateY(0);
+          transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+                      transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
         .notalone-section {
           background-color: hsla(var(--safeLightAccent-hsl), 1);
         }
@@ -179,7 +218,7 @@ export default function NotAloneSection() {
           color: hsla(95.29, 45.95%, 14.51%, 1);
           text-decoration: none;
           padding: 24px 32px;
-          transition: all 1s ease;
+          transition: all 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
           width: 100%;
           box-sizing: border-box;
           text-align: center;
@@ -193,6 +232,11 @@ export default function NotAloneSection() {
 
         .notalone-button:hover {
           opacity: 0.5;
+        }
+
+        .notalone-button:active {
+          transform: scale(0.96);
+          transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
       `}</style>
     </section>

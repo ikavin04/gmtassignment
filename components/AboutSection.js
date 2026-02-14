@@ -1,24 +1,41 @@
 'use client'
 
+import { useAppear } from '@/hooks/useAppear'
+
 export default function AboutSection() {
+  const { ref: headingRef, isVisible: headingVisible } = useAppear({ delay: 0 })
+  const { ref: textRef, isVisible: textVisible } = useAppear({ delay: 100 })
+  const { ref: buttonRef, isVisible: buttonVisible } = useAppear({ delay: 200 })
+  const { ref: archRef, isVisible: archVisible } = useAppear({ delay: 150 })
+  const { ref: circleRef, isVisible: circleVisible } = useAppear({ delay: 250 })
+
   return (
     <section className="about-section">
       <div className="about-container">
         <div className="about-grid">
           {/* Left side - Content */}
           <div className="about-content">
-            <h2 className="about-heading">
+            <h2 
+              ref={headingRef}
+              className={`about-heading ${headingVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               Hi, I{'\u2019'}m Lilac.
             </h2>
 
-            <p className="about-text">
+            <p 
+              ref={textRef}
+              className={`about-text ${textVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               I{'\u2019'}m committed to providing a safe and supportive
               environment where we can explore your thoughts, feelings, and
               behaviors. With empathy and guidance, we{'\u2019'}ll work together
               to navigate the challenges life throws your way.
             </p>
 
-            <div className="about-button-wrap">
+            <div 
+              ref={buttonRef}
+              className={`about-button-wrap ${buttonVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               <a href="/contact" className="about-button">
                 LET{'\u2019'}S CHAT&nbsp;&nbsp;{'\u2192'}
               </a>
@@ -28,7 +45,10 @@ export default function AboutSection() {
           {/* Right side - Images */}
           <div className="about-images">
             {/* Arch-shaped image - using CSS border-radius */}
-            <div className="about-arch-image">
+            <div 
+              ref={archRef}
+              className={`about-arch-image ${archVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               <img
                 src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/9a77a6f2-1c50-4582-a5c1-5ec0dc2e94e8/daiga-ellaby-Ct6LBZHaOSc-unsplash.jpg"
                 alt="Woman holding bouquet of lilac flowers"
@@ -37,7 +57,10 @@ export default function AboutSection() {
             </div>
 
             {/* Circle image - white lilac flowers */}
-            <div className="about-circle-image">
+            <div 
+              ref={circleRef}
+              className={`about-circle-image ${circleVisible ? 'appear-visible' : 'appear-hidden'}`}
+            >
               <img
                 src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/9f889e1b-ba2b-4a6d-92e9-767dd3db67ae/lilac+template+white+lilac.jpeg"
                 alt="White lilac flowers closeup"
@@ -49,8 +72,20 @@ export default function AboutSection() {
       </div>
 
       <style jsx>{`
+        .appear-hidden {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        .appear-visible {
+          opacity: 1;
+          transform: translateY(0);
+          transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+                      transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
         .about-section {
-          background-color: hsla(var(--white-hsl), 1);
+          background-color: hsl(30, 55.56%, 96.47%);
           padding: var(--section-padding-medium) 0;
           overflow: hidden;
         }
@@ -124,7 +159,7 @@ export default function AboutSection() {
           text-decoration: none;
           border: 1px solid hsla(95.29, 45.95%, 14.51%, 1);
           padding: 18px 32px;
-          transition: all 0.3s ease;
+          transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
           font-weight: 500;
           background: transparent;
         }
@@ -134,6 +169,11 @@ export default function AboutSection() {
           color: hsla(30, 55.56%, 96.47%, 1);
         }
 
+        .about-button:active {
+          transform: scale(0.96);
+          transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
         /* Images container - pushed to the right */
         .about-images {
           order: 1;
@@ -141,6 +181,7 @@ export default function AboutSection() {
           display: flex;
           justify-content: center;
           min-height: 400px;
+          padding-right: 20px;
         }
 
         @media (min-width: 768px) {
@@ -148,16 +189,17 @@ export default function AboutSection() {
             order: 2;
             justify-content: flex-end;
             min-height: 560px;
+            padding-right: 60px;
           }
         }
 
         /* Arch image - CSS border-radius for arch shape */
         .about-arch-image {
           position: relative;
-          width: 80%;
-          max-width: 420px;
+          width: 90%;
+          max-width: 380px;
           height: 0;
-          padding-bottom: 120%;
+          padding-bottom: 130%;
           overflow: hidden;
           border-radius: 50% 50% 0 0 / 33% 33% 0 0;
         }
@@ -176,20 +218,20 @@ export default function AboutSection() {
         /* Circle image - large, overlapping bottom-right */
         .about-circle-image {
           position: absolute;
-          bottom: 0;
-          right: -30px;
-          width: 220px;
-          height: 220px;
+          bottom: -20px;
+          right: -40px;
+          width: 200px;
+          height: 200px;
           border-radius: 50%;
           overflow: hidden;
         }
 
         @media (min-width: 768px) {
           .about-circle-image {
-            right: -50px;
-            bottom: -10px;
-            width: 250px;
-            height: 250px;
+            right: 0px;
+            bottom: -30px;
+            width: 240px;
+            height: 240px;
           }
         }
 

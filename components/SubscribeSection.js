@@ -1,8 +1,8 @@
 export default function SubscribeSection() {
     return (
-        <section className="bg-[#fcfaf8] pb-24">
-            <div className="max-w-[1000px] mx-auto px-6">
-                <div className="bg-[#8b8c5c] py-20 px-8 md:px-20 text-center text-white p-12">
+        <section className="bg-[#8b8c5c] py-20 pb-24">
+            <div className="max-w-[1500px] mx-auto px-[6vw] md:px-[4vw]">
+                <div className="max-w-[900px] mx-auto border-2 border-white/30 py-16 md:py-20 px-8 md:px-16 text-center text-white">
                     <h2 className="text-[32px] md:text-[40px] font-heading font-normal mb-4">
                         Subscribe
                     </h2>

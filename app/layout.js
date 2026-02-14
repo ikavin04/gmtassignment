@@ -1,4 +1,5 @@
 import './globals.css'
+import ParallaxWrapper from '@/components/ParallaxWrapper'
 
 export const metadata = {
   title: 'Lilac Template - Therapy for Adults in Minneapolis, MN',
@@ -8,7 +9,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ParallaxWrapper>{children}</ParallaxWrapper>
+      </body>
     </html>
   )
 }
