@@ -2,21 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import Gopher Font */
-@import url('/fonts/gopher/stylesheet.css');
+/* Import Poppins Font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --font-heading: 'Gopher', sans-serif;
-  --font-body: 'Gopher', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
 
-  /* Squarespace HSL Variables */
-  --white-hsl: 30, 55.56%, 96.47%;
-  --black-hsl: 95.29, 45.95%, 14.51%;
-  --safeLightAccent-hsl: 255, 10.34%, 77.25%;
-  --lightAccent-hsl: 32.73, 17.46%, 87.65%;
-  --darkAccent-hsl: 56.79, 28.57%, 38.43%;
+  /* Dr. Maya Reynolds - Santa Monica Calm Theme */
+  /* Warm, grounding colors inspired by coastal California */
+  --primary-sage: #8B9A7E;
+  --primary-sage-light: #A4B494;
+  --secondary-terracotta: #C17B68;
+  --secondary-terracotta-dark: #B8856A;
+  --accent-sand: #E8D5C4;
+  --accent-sand-light: #F2E8DD;
+  --dark-forest: #2C4A3E;
+  --cream-bg: #FAF7F4;
+  --white-soft: #FFFFFF;
+
+  /* HSL equivalents for compatibility */
+  --white-hsl: 30, 38%, 97.5%;
+  --black-hsl: 156, 25%, 23%;
+  --safeLightAccent-hsl: 24, 43%, 84%;
+  --lightAccent-hsl: 24, 43%, 92%;
+  --darkAccent-hsl: 9, 36%, 59%;
 
   --section-padding-medium: 6.6vmax;
+  --section-padding-large: 8vmax;
+  --sectionHorizontalMargin: 4vw;
+  --maxWidth-2: 1200px;
+  --terracottaSecondary-hsl: 9, 36%, 50%;
 }
 
 * {
@@ -45,12 +61,33 @@ h6 {
   color: var(--color-dark-green);
 }
 
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+h4,
+h5,
+h6 {
+  font-weight: 500;
+}
+
 p,
 span,
 a,
 button,
 li {
   font-family: var(--font-body);
+  font-weight: 400;
 }
 
 /* Custom scrollbar */
@@ -98,4 +135,16 @@ li {
 
 .placeholder-faq {
   background: linear-gradient(135deg, #d4c5e0 0%, #c8b8d4 30%, #e8ddf0 50%, #d9cca0 70%, #c8bfa0 100%);
+}
+
+/* ===== GLOBAL APPEAR ANIMATIONS ===== */
+.appear-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.appear-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
